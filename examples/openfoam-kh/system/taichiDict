@@ -1,0 +1,10 @@
+FoamFile
+{ format ascii; class dictionary; object taichiDict; }
+solver kh;
+maxSteps 10;
+cfl 0.5;
+arch cuda;
+precision f64;
+checkEvery 1;
+outputDir "./run";
+nativeValidation true;
