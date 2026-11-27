@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "solver": "kelvin-helmholtz-baseline",
+  "grid": {"nx": 96, "ny": 32},
+  "time": {"target": 0.0002, "max_steps": 10, "cfl": 0.5, "max_dt": 0.0001},
+  "execution": {"backend": "cuda", "precision": "f64", "block_dim": null, "progress_every": 1, "telemetry_ms": 1000, "checkpoint_every_seconds": null, "wall_time_limit_seconds": null},
+  "paths": {"output_dir": "./kh-run", "checkpoint_path": null, "resume_from": null, "reference_npz": null}
+}
