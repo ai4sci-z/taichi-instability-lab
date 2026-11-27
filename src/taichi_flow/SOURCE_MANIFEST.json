@@ -1,0 +1,117 @@
+{
+  "format_version": 1,
+  "runtime_name": "taichi-flow-controlled-snapshot",
+  "files": [
+    {
+      "path": "Allrun",
+      "size_bytes": 559,
+      "sha256": "ee56731e824de8ff6992c1bc6cef13957a031d91ac3c3cc0a5c8eb00edd3cf20"
+    },
+    {
+      "path": "openfoam_bridge.py",
+      "size_bytes": 51900,
+      "sha256": "72ab6b09c23b4dc092c9a63920d98fd314ffb3dd01d51b121d29f3a696f51a01"
+    },
+    {
+      "path": "pack_field_state.py",
+      "size_bytes": 7657,
+      "sha256": "141d3996acb9cb8be20ebafd1bfb9a88979bc3984ca2f870c263a11c287f679d"
+    },
+    {
+      "path": "package_fixed_time_result.py",
+      "size_bytes": 4542,
+      "sha256": "6f43b03a6c1cc6efec32840463dae94aea982bd6ed722e0ac80ce59bc5257c84"
+    },
+    {
+      "path": "pinnFoam",
+      "size_bytes": 107,
+      "sha256": "01fd348633a213713955bb86b7a6148d8835c1c634c93d73583745fd48de09f7"
+    },
+    {
+      "path": "pinn_foam.py",
+      "size_bytes": 17716,
+      "sha256": "ad747421d4c7b3debb478525cf272049bdbd13368c6b661163a6775d6999eb90"
+    },
+    {
+      "path": "pinn_kh.py",
+      "size_bytes": 46132,
+      "sha256": "bd73bd994f65c70be6ab8d75fd8be4b8f606ffaf01b05d8a0f0baac76e080186"
+    },
+    {
+      "path": "pinn_kh_case.py",
+      "size_bytes": 1710,
+      "sha256": "afcd86bb9c434449e28daa8872f2abce7e39b2ef0060bb1dbd5f2a969253ec54"
+    },
+    {
+      "path": "pinn_kh_causal.py",
+      "size_bytes": 43739,
+      "sha256": "27addb379bb3ffa205b89bab4cc8391f20174515a7a741d2a9ff628531559234"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 61,
+      "sha256": "efa5b031d3bd601e55dae5846cc1cd163da525142dad8932b6fd3898ebc6b617"
+    },
+    {
+      "path": "run_entropy_wave_validation.py",
+      "size_bytes": 19416,
+      "sha256": "46815fa742849261f5de633ece14db6fd5f5eb76037a9ba970aa24993eeceac4"
+    },
+    {
+      "path": "run_fixed_time.py",
+      "size_bytes": 31058,
+      "sha256": "185ba387e02f65a5c48ecf3f02a42c398bce9924858d528ef567115b325a0659"
+    },
+    {
+      "path": "run_openfoam_case.py",
+      "size_bytes": 21641,
+      "sha256": "0039128394f0ad71be79b7d34a38e0556a5f5e2df0b3822ec0da5f508819c1f1"
+    },
+    {
+      "path": "run_openfoam_gpu_acceptance.py",
+      "size_bytes": 8077,
+      "sha256": "276760a8dbe64561c5a3b396da92f9073c174f72d729dbe98277e1e4be21890a"
+    },
+    {
+      "path": "run_pinn_openfoam_acceptance.py",
+      "size_bytes": 3179,
+      "sha256": "657fdf81f956fe29a19833224f8962e6966a650cb1f7eb23ba1eae41add3e271"
+    },
+    {
+      "path": "runnable/checkpointing.py",
+      "size_bytes": 5354,
+      "sha256": "913972b6091ffadfabd6927c243af0308f1363ba816c2a971503c50840456212"
+    },
+    {
+      "path": "runnable/kelvin_helmholtz_baseline.py",
+      "size_bytes": 31302,
+      "sha256": "3fc17b953926109e8be6836332475eeb97eec4e413b7c1792e2a2a78acc0f570"
+    },
+    {
+      "path": "runnable/kelvin_helmholtz_enhanced.py",
+      "size_bytes": 26064,
+      "sha256": "eba06aff94a3b0250265174f9fcbeefe7d0c1c78dba2f3291027755c71f1822a"
+    },
+    {
+      "path": "runnable/rayleigh_taylor.py",
+      "size_bytes": 36908,
+      "sha256": "84f29e9c61a1ab634e916575724a12118e9259d4d066d62302892cba9cd99697"
+    },
+    {
+      "path": "taichiFoam",
+      "size_bytes": 176,
+      "sha256": "c5579f792d07bb172077c23581dca743a76fbf0c746b887ba7bc00d5eac73cd0"
+    },
+    {
+      "path": "taichi_foam.py",
+      "size_bytes": 18737,
+      "sha256": "f095a01b969f56f2838f2ac600b0646201b0baa25649151990560418b40e9bee"
+    },
+    {
+      "path": "verify_openfoam_execution.py",
+      "size_bytes": 5703,
+      "sha256": "1778ea150361d60855f1b9d76c8e31daa0062d8283776862df96fe8791b047d3"
+    }
+  ],
+  "manifest_sha256": "145106f8bd17617a870a0fe1a0485db95fe30f5bfd710cbcb93e20139ea625fc"
+}
