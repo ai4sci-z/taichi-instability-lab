@@ -1,0 +1,4 @@
+taichi==1.7.4
+numpy==1.26.4
+matplotlib==3.9.4
+pillow==12.3.0
