@@ -22,6 +22,24 @@ Select `--pinn-method v2` for a checkpoint trained with the causal PINN.
 The checkpoint and the CFD arrays are outputs of the training and reference
 runs.
 
+The short-time causal PINN example can be trained with the following settings:
+
+```sh
+taichi-flow pinn -- train --output-dir pinn-tiny --device cuda \
+  --batch-size 65536 --steps-per-stage 600 --learning-rate 0.0003 \
+  --output-init-scale 0.001 --velocity-y-scale 0.02 --validation-points 4096
+```
+
+Use the solver output arrays to regenerate the multifield figures:
+
+```sh
+python experiments/plot_cfd_multifield.py --rt rt-run/rayleigh_taylor_final.npz \
+  --kh kh-run/kelvin_helmholtz_final.npz --output-dir cfd-figures
+```
+
+The panel crops use the domain coordinates defined by the RT and KH examples.
+Use `--rt-time` or `--kh-time` if the archive has no simulation-time field.
+
 To package an installed release, build a wheel from the repository root with
 `python -m pip wheel --no-deps -w dist .`, then pass the wheel to
 `python build_delivery.py --wheel <wheel> --output <archive.zip>`.
