@@ -37,12 +37,19 @@ def main():
     parser.add_argument("--install-root", type=Path, required=True)
     parser.add_argument("--wheel", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--taichi-python", default="/workspace/ti-env/bin/python")
-    parser.add_argument("--torch-python", default="/venv/main/bin/python")
+    parser.add_argument("--taichi-python", default=sys.executable)
+    parser.add_argument("--torch-python", default=sys.executable)
     parser.add_argument("--pinn-case", type=Path, required=True)
     parser.add_argument("--pinn-model", type=Path, required=True)
     args = parser.parse_args()
     output = args.output_dir.resolve()
+    install = args.install_root.resolve()
+    wheel = args.wheel.resolve()
+    wheel_hash = digest(wheel)
+    installed_manifest = install / "taichi_flow/SOURCE_MANIFEST.json"
+    with zipfile.ZipFile(wheel) as archive:
+        if archive.read("taichi_flow/SOURCE_MANIFEST.json") != installed_manifest.read_bytes():
+            parser.error("installed runtime manifest differs from the supplied wheel")
     if output.exists() or output.with_suffix(".zip").exists():
         raise FileExistsError("acceptance output must be new")
     output.mkdir(parents=True)
@@ -50,26 +57,21 @@ def main():
     (output / "configs").mkdir()
     shutil.copy2(__file__, output / Path(__file__).name)
     environment = os.environ.copy()
-    environment.update(PYTHONPATH=str(args.install_root.resolve()), MPLBACKEND="Agg",
+    environment.update(PYTHONPATH=str(install), MPLBACKEND="Agg",
                        OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", TI_NUM_THREADS="2",
                        PYTHONUNBUFFERED="1")
-    sys.path.insert(0, str(args.install_root.resolve()))
+    sys.path.insert(0, str(install))
     from taichi_flow.config import template
     from taichi_flow.runtime import verify_runtime
-    wheel_hash = digest(args.wheel)
-    expected = "d5b76dca8ca6506e5cca7fe1266658294c9805e46b96b77dc111a6e952394134"
-    if wheel_hash != expected:
-        raise AssertionError("unexpected frozen wheel")
     runtime_manifest = verify_runtime()
     write_json(output / "runtime-manifest.json", runtime_manifest)
-    cli = str(args.install_root / "bin" / "taichi-flow")
-    base = [args.taichi_python, cli]
-    torch_base = [args.torch_python, cli]
+    base = [args.taichi_python, "-m", "taichi_flow.cli"]
+    torch_base = [args.torch_python, "-m", "taichi_flow.cli"]
     record = {"status": "running", "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
               "purpose": "installed-package engineering acceptance, not accuracy validation",
-              "wheel": str(args.wheel), "wheel_sha256": wheel_hash,
+              "wheel": str(wheel), "wheel_sha256": wheel_hash,
               "runtime_manifest_sha256": runtime_manifest["manifest_sha256"],
-              "install_root": str(args.install_root), "checks": {}, "commands": []}
+              "install_root": str(install), "checks": {}, "commands": []}
 
     def save():
         write_json(output / "installed-acceptance.json", record)
@@ -247,7 +249,7 @@ def main():
                 "native_validation": "ok", "inference_device": "cuda"}
 
     phase("pinn_openfoam_cuda", pinn_acceptance)
-    assert digest(args.wheel) == wheel_hash
+    assert digest(wheel) == wheel_hash
     assert verify_runtime()["manifest_sha256"] == runtime_manifest["manifest_sha256"]
     record.update(status="ok" if all(item["status"] == "ok" for item in record["checks"].values()) else "failed",
                   completed_utc=dt.datetime.now(dt.timezone.utc).isoformat(), immutable_wheel_unchanged=True)
