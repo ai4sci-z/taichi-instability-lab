@@ -125,5 +125,9 @@ src/taichi_flow/       installable package and solver runtime
 examples/              JSON configurations and OpenFOAM field exports
 tests/                 configuration and interface tests
 validation/            acceptance and grid-refinement scripts
+experiments/           CFD and PINN reproduction scripts and integration tests
 docs/                  numerical validation notes and result figures
 ```
+
+See [experiment commands](experiments/README.md) for the CPU smoke suite,
+GPU benchmarks, and PINN reference runs.

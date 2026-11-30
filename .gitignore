@@ -15,3 +15,6 @@ entropy-validation/
 *.pt
 *.pth
 *.log
+/experiments/results/
+/experiments/benchmark_results/
+/experiments/validation/
