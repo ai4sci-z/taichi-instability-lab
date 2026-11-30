@@ -1,0 +1,47 @@
+{
+  "smoke": {
+    "description": "Small backend and output-chain check",
+    "rayleigh_taylor": {
+      "nx": 32,
+      "ny": 96,
+      "steps": 5,
+      "check_interval": 1
+    },
+    "kelvin_helmholtz": {
+      "nx": 96,
+      "ny": 32,
+      "steps": 5,
+      "check_every": 1
+    }
+  },
+  "report": {
+    "description": "The medium-grid runs used for the current engineering report",
+    "rayleigh_taylor": {
+      "nx": 64,
+      "ny": 192,
+      "steps": 8000,
+      "check_interval": 200
+    },
+    "kelvin_helmholtz": {
+      "nx": 192,
+      "ny": 64,
+      "steps": 4000,
+      "check_every": 200
+    }
+  },
+  "full": {
+    "description": "Original RT grid/run length and a KH run reaching the report-scale physical time",
+    "rayleigh_taylor": {
+      "nx": 200,
+      "ny": 600,
+      "steps": 53401,
+      "check_interval": 500
+    },
+    "kelvin_helmholtz": {
+      "nx": 600,
+      "ny": 200,
+      "steps": 12500,
+      "check_every": 250
+    }
+  }
+}
